@@ -118,4 +118,14 @@ buildCards();
 buildSchemas();
 const ld=document.getElementById('json-ld-schemas');
 ld.textContent=ld.textContent.split('(800) 345-9049').join('(847) 377-8088').split('(847) 623-2735').join('(847) 249-1515');
+
+/* ── MOVE likes and comments to the top (above the filters) ── */
+const top=document.createElement('div');
+top.className='engage-wrap';
+top.style.cssText='padding-top:20px;padding-bottom:0;gap:12px';
+const box=document.createElement('details');
+box.innerHTML='<summary style="cursor:pointer;font-weight:600;padding:10px 4px" data-en="Read and add comments" data-es="Leer y añadir comentarios" data-pl="Czytaj i dodawaj komentarze">Read and add comments</summary>';
+box.append(document.querySelector('.comments-card'));
+top.append(document.querySelector('.metric-bar'),box);
+document.querySelector('.stats-bar').after(top);
 })();
